@@ -12,12 +12,16 @@
       "description": "Zeichnet Rechtecke auf Bilder mit anpassbarer Randstärke und Füllfarbe"
     },
     "DrawShape": {
-      "display_name": "Geometrische Form zeichnen",
-      "description": "Zeichnet Kreise, Linien, Pfeile oder Polygone auf Bilder"
+      "display_name": "Formen & Anmerkungen zeichnen",
+      "description": "Zeichnet Formen (Linien, Pfeile, Rechtecke, Kreise, Ellipsen, Polygone), Fadenkreuze und Textanmerkungen auf ein Bild"
     },
     "DrawText": {
       "display_name": "Text auf Bild zeichnen",
       "description": "Schreibt Text auf Bilder mit Schriftart, Größe, Farbe und Schatteneffekt"
+    },
+    "DrawArcText": {
+      "display_name": "Bogen- & Kreistext zeichnen",
+      "description": "Zeichnet Text entlang einer Kreisbogenlinie für Stempel und Siegel"
     },
     "DrawImage": {
       "display_name": "Bild & Stempel überlagern",

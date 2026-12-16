@@ -12,12 +12,16 @@
       "description": "画像上に枠線の太さ、色、塗りつぶし、ラベルを設定して四角形を描画します"
     },
     "DrawShape": {
-      "display_name": "幾何学図形を描画",
-      "description": "円、直線、矢印、多角形などの図形を画像上に描画します"
+      "display_name": "図形とアノテーションを描画",
+      "description": "画像上に幾何学図形（線、矢印、矩形、円、楕円、多角形）、十字線、およびテキストアノテーションを描画します"
     },
     "DrawText": {
       "display_name": "テキスト描画",
       "description": "フォント、サイズ、色、影効果を指定して画像上に文字を描画します"
+    },
+    "DrawArcText": {
+      "display_name": "円弧・円形テキスト描画",
+      "description": "円弧に沿ってテキストを配置・描画します（電子印章・スタンプ用）"
     },
     "DrawImage": {
       "display_name": "画像・スタンプ合成",

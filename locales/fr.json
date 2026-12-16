@@ -12,12 +12,16 @@
       "description": "Dessine un rectangle sur l'image avec bordure et couleur de remplissage"
     },
     "DrawShape": {
-      "display_name": "Dessiner une forme géométrique",
-      "description": "Dessine des cercles, lignes, flèches ou polygones sur l'image"
+      "display_name": "Dessiner des formes & annotations",
+      "description": "Dessine des formes (lignes, flèches, rectangles, cercles, ellipses, polygones), des réticules et des annotations textuelles sur une image"
     },
     "DrawText": {
       "display_name": "Dessiner du texte sur l'image",
       "description": "Rend du texte sur l'image avec police, taille et couleur au choix"
+    },
+    "DrawArcText": {
+      "display_name": "Dessiner du texte en arc ou cercle",
+      "description": "Rend du texte le long d'un arc de cercle pour tampons et sceaux"
     },
     "DrawImage": {
       "display_name": "Superposer une image ou un tampon",

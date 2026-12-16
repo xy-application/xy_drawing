@@ -12,12 +12,16 @@
       "description": "Draw rectangles on an image with customizable stroke width, fill color, and labels"
     },
     "DrawShape": {
-      "display_name": "Draw Geometric Shape",
-      "description": "Draw circles, lines, arrows, or polygons on an image"
+      "display_name": "Draw Shapes & Annotations (DrawShape)",
+      "description": "Draw shapes (lines, arrows, rects, circles, ellipses, polygons), crosshairs, and text annotations on an image"
     },
     "DrawText": {
       "display_name": "Draw Text on Image",
       "description": "Render text on image with custom font, size, color, and shadow effects"
+    },
+    "DrawArcText": {
+      "display_name": "Draw Arc & Circular Text",
+      "description": "Render text along circular arc path for official seals, stamps, and circular annotations"
     },
     "DrawImage": {
       "display_name": "Overlay Image & Stamp",

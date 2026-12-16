@@ -1,9 +1,10 @@
 # 🎨 图片绘制与条形码 (Graphics & Barcode)
 
-[![Plugin Version](https://img.shields.io/badge/version-0.50.5-blue.svg)](manifest.json)
+[![Plugin Version](https://img.shields.io/badge/version-0.56.0-blue.svg)](manifest.json)
 [![Group](https://img.shields.io/badge/group-Draw-purple.svg)](#)
 [![Platform](https://img.shields.io/badge/platform-All-green.svg)](#)
 [![License](https://img.shields.io/badge/license-Freeware-brightgreen.svg)](#)
+[![Discord](https://img.shields.io/discord/832082456727257118?label=Discord&logo=discord&logoColor=white&color=5865F2)](https://discord.gg/g5Fh3FtfGx)
 
 专为自动化报表、计算机视觉后处理、凭证生成与数据安全设计的图形与图像合成套件。提供空白画布创建、几何图形绘制、文字排版、图层贴图盖章、全图防泄密倾斜水印、区域打码脱敏及一维/二维条码生成能力。
 
@@ -22,9 +23,10 @@
 ## ✨ 核心特性 (Features)
 
 - **画布与底图管理 (CreateCanvas)**：支持自定义分辨率、透明通道（Alpha）及 HEX/RGBA 背景色，可作为独立合成底图。
-- **检测框标绘 (DrawRect)**：专为目标检测与 UI 自动化高亮设计，内置边框粗细、颜色、半透明蒙版及浮动标签（Label）。
+- **检测框标绘 (DrawRect)**：专为目标检测与 UI 自动化高亮设计，内置边框粗细、颜色、圆角半径 (Corner Radius)、半透明蒙版及浮动标签（Label）。
 - **几何图元库 (DrawShape)**：支持线段（Line）、指示箭头（Arrow）、圆形（Circle）、椭圆（Ellipse）及闭合多边形（Polygon）。
-- **专业文字排版 (DrawText)**：支持自定义字体文件、多行换行、文字描边与背景底色色块包裹。
+- **专业文字排版 (DrawText)**：支持自定义字体文件、自动像素折行、行间距、对齐方式、描边与背景底色色块。
+- **电子印章拱形文字 (DrawArcText)**：支持在圆弧或圆环轨道按角度排列渲染拱形/环形文字，专用于电子公章与印章合成。
 - **九宫格图层叠加 (DrawImage)**：支持前景贴图按比例或固定尺寸缩放，结合 9 种对齐锚点与透明度混合（Opacity）。
 - **全屏防泄密水印 (DrawWatermark)**：企业级防截屏泄密方案，支持角度倾斜、双向平铺步长及半透明色彩配置。
 - **隐私脱敏处理 (FillColor)**：针对敏感数据提供 `solid`（纯色遮罩）、`mosaic`（马赛克）与 `blur`（柔化模糊）。
@@ -37,9 +39,10 @@
 | 动作标识 (Tag) | 功能名称 | 描述 | 输出类型 |
 | :--- | :--- | :--- | :--- |
 | `CreateCanvas` | 创建空白画布 | 创建指定宽高与背景色的空白/透明底图画布 | `image` |
-| `DrawRect` | 绘制矩形框 | 绘制带边框、填充底色及置信度标签的检测框/标注框 | `image` |
+| `DrawRect` | 绘制矩形框 | 绘制带边框、圆角半径、填充底色及置信度标签的直角/圆角检测框 | `image` |
 | `DrawShape` | 绘制几何图形 | 绘制线段、指示箭头、圆形、椭圆及多边形闭合轮廓 | `image` |
-| `DrawText` | 绘制文字 | 在指定位置排版渲染文本，支持描边、背景色块与外挂字体 | `image` |
+| `DrawText` | 绘制文字 | 排版渲染文本，支持自动折行、对齐方式、行间距、描边与外挂字体 | `image` |
+| `DrawArcText` | 绘制拱形/环形文字 | 沿着圆弧轨迹排列渲染文字，专用于电子公章与印章自动化合成 | `image` |
 | `DrawImage` | 叠加贴图与印章 | 在底图按九宫格基准叠加贴图、Logo 或电子公章（支持混合与缩放） | `image` |
 | `DrawWatermark` | 全图平铺水印 | 整图按倾斜角和步距平铺半透明防泄密文字水印 | `image` |
 | `FillColor` | 区域填充与打码脱敏 | 对指定区域进行纯色遮罩、马赛克像素化或模糊隐私脱敏 | `image` |

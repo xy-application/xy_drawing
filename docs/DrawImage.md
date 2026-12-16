@@ -5,9 +5,6 @@
 ## 权限要求
 > 无要求
 
-## 子流程
-> 不支持
-
 ## 运行参数
 
 * `image` (Image)：背景底图，支持图像对象变量、文件路径或 Base64。
@@ -16,6 +13,7 @@
 * `y` (Number)：距离基准对齐点的垂直像素偏移，默认 `0`。
 * `anchor` (String)：贴图定位基准方位，可选 `TopLeft`、`TopCenter`、`TopRight`、`CenterLeft`、`Center`、`CenterRight`、`BottomLeft`、`BottomCenter`、`BottomRight`（右下角，常用于盖章）。
 * `opacity` (Real)：叠加透明度，支持 `0.0 ~ 1.0` 浮点数，默认 `1.0`。
+* `blend_mode` (String)：图层混合模式，支持 `Normal` (正常)、`Multiply` (正片叠底，公章/电子印章压字标配)、`Screen` (滤色)、`Overlay` (叠加)、`Darken` (变暗)、`Lighten` (变亮)。默认 `Normal`。
 * `scale` (Real)：贴图缩放比例（如 `0.5`、`1.2`）或绝对像素尺寸（如 `"150,150"`）。
 * `output_path` (String)：可选。输出图像保存路径。
 

@@ -12,12 +12,16 @@
       "description": "在图片上画矩形框，可设置边框粗细、颜色、填充底色或添加文字标签"
     },
     "DrawShape": {
-      "display_name": "绘制几何图形 (DrawShape)",
-      "description": "在图片上绘制圆形、直线、箭头等多边形图形"
+      "display_name": "绘制几何图形与标注 (DrawShape)",
+      "description": "在图片上绘制几何图形（线、箭头、矩形、圆、椭圆、多边形）、质心准星与文字标注，支持透传识别坐标"
     },
     "DrawText": {
       "display_name": "绘制文字 (DrawText)",
       "description": "在图片指定位置写入文字内容，支持自定义字体、大小、颜色与阴影效果"
+    },
+    "DrawArcText": {
+      "display_name": "绘制拱形/环形文字 (DrawArcText)",
+      "description": "沿着圆弧轨迹排列渲染文字，专用于电子公章、印章与圆环标注排版"
     },
     "DrawImage": {
       "display_name": "叠加贴图与印章 (DrawImage)",

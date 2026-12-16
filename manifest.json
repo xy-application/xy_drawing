@@ -1,7 +1,7 @@
 {
   "plugin_id": "xy_drawing",
   "name": "图片绘制与条形码 (Graphics & Barcode)",
-  "version": "0.51.0",
+  "version": "0.56.0",
   "group": "Draw",
   "group_icon": "🎨",
   "order": 60,
@@ -28,7 +28,9 @@
         {
           "name": "width",
           "display_name": "画布宽度 (px)",
-          "intrinsic_type": "Number",
+          "intrinsic_type": "Integer",
+          "required": true,
+          "group": "画布尺寸",
           "default_type": "number",
           "default_value": "800",
           "presets": [
@@ -41,7 +43,9 @@
         {
           "name": "height",
           "display_name": "画布高度 (px)",
-          "intrinsic_type": "Number",
+          "intrinsic_type": "Integer",
+          "required": true,
+          "group": "画布尺寸",
           "default_type": "number",
           "default_value": "600",
           "presets": [
@@ -55,6 +59,7 @@
           "name": "background_color",
           "display_name": "背景颜色",
           "intrinsic_type": "Color",
+          "group": "外观模式",
           "default_type": "string",
           "default_value": "transparent",
           "presets": [
@@ -68,14 +73,37 @@
         {
           "name": "output_path",
           "display_name": "保存路径 (可选)",
-          "intrinsic_type": "FilePicker",
+          "intrinsic_type": "Path",
+          "group": "保存导出",
           "default_type": "string",
           "default_value": "",
           "presets": [],
           "description": "输出图像保存文件路径"
         }
       ],
-      "output_type": "image"
+      "output_type": "image",
+      "aliases": [
+        "创建画布",
+        "新建画布",
+        "创建空白图像",
+        "建立畫布",
+        "新建圖像",
+        "create canvas",
+        "new canvas",
+        "blank canvas",
+        "create blank image",
+        "キャンバス作成",
+        "新規キャンバス",
+        "白紙画像作成",
+        "캔버스 생성",
+        "새 캔버스",
+        "빈 이미지 생성",
+        "Leinwand erstellen",
+        "Neue Leinwand",
+        "créer un canevas",
+        "nouvelle toile",
+        "image vierge"
+      ]
     },
     {
       "tag": "DrawRect",
@@ -93,13 +121,20 @@
         "画矩形",
         "画框",
         "检测框",
-        "标注框"
+        "标注框",
+        "rectangle",
+        "bbox",
+        "绘制矩形",
+        "画方框",
+        "圆角矩形"
       ],
       "fields": [
         {
           "name": "image",
           "display_name": "目标底图",
-          "intrinsic_type": "FilePicker",
+          "intrinsic_type": "Path",
+          "required": true,
+          "group": "底图与区域",
           "default_type": "string",
           "default_value": "",
           "presets": [],
@@ -109,6 +144,8 @@
           "name": "rect",
           "display_name": "矩形区域 (x, y, w, h)",
           "intrinsic_type": "String",
+          "required": true,
+          "group": "底图与区域",
           "default_type": "string",
           "default_value": "0, 0, 100, 100",
           "presets": [
@@ -121,6 +158,7 @@
           "name": "border_color",
           "display_name": "边框颜色",
           "intrinsic_type": "Color",
+          "group": "边框样式",
           "default_type": "string",
           "default_value": "red",
           "presets": [
@@ -135,7 +173,8 @@
         {
           "name": "border_thickness",
           "display_name": "边框粗细 (px)",
-          "intrinsic_type": "Number",
+          "intrinsic_type": "Integer",
+          "group": "边框样式",
           "default_type": "number",
           "default_value": "2",
           "presets": [
@@ -147,9 +186,26 @@
           "description": "边框线条粗细"
         },
         {
+          "name": "corner_radius",
+          "display_name": "圆角半径 (px)",
+          "intrinsic_type": "Integer",
+          "group": "边框样式",
+          "default_type": "number",
+          "default_value": "0",
+          "presets": [
+            "0",
+            "4",
+            "8",
+            "12",
+            "16"
+          ],
+          "description": "圆角半径（0为直角矩形）"
+        },
+        {
           "name": "fill_color",
           "display_name": "填充颜色 (可选)",
           "intrinsic_type": "Color",
+          "group": "填充与标签",
           "default_type": "string",
           "default_value": "transparent",
           "presets": [
@@ -163,6 +219,7 @@
           "name": "label",
           "display_name": "标注文字 (可选)",
           "intrinsic_type": "String",
+          "group": "填充与标签",
           "default_type": "string",
           "default_value": "",
           "presets": [],
@@ -171,41 +228,80 @@
         {
           "name": "output_path",
           "display_name": "输出路径 (可选)",
-          "intrinsic_type": "FilePicker",
+          "intrinsic_type": "Path",
+          "group": "保存导出",
           "default_type": "string",
           "default_value": "",
           "presets": [],
           "description": "输出图像保存路径"
         }
       ],
-      "output_type": "image"
+      "output_type": "image",
+      "aliases": [
+        "绘制矩形",
+        "画识别框",
+        "绘制方框",
+        "繪製矩形",
+        "畫方框",
+        "draw rect",
+        "draw rectangle",
+        "draw bounding box",
+        "draw bbox",
+        "draw box",
+        "矩形描画",
+        "枠描画",
+        "バウンディングボックス",
+        "직사각형 그리기",
+        "영역 바운딩 박스",
+        "사각형 칠하기",
+        "Rechteck zeichnen",
+        "Rahmen zeichnen",
+        "dessiner rectangle",
+        "tracer cadre"
+      ]
     },
     {
       "tag": "DrawShape",
-      "display_name": "绘制几何图形 (DrawShape)",
+      "display_name": "绘制几何图形与标注 (DrawShape)",
       "icon": "🔷",
       "platforms": "All",
-      "description": "在图片上绘制线条、指示箭头、圆形或多边形",
+      "description": "在图片上绘制线条、指示箭头、矩形框、圆形、椭圆、多边形闭合区域、质心十字准星与文字标注，支持管道透传 MatchTemplate/FindContours 的识别坐标",
       "keywords": [
         "drawing",
         "shape",
+        "shapes",
         "draw_shape",
+        "draw_shapes",
+        "annotate",
         "line",
         "arrow",
+        "rect",
         "circle",
         "ellipse",
         "polygon",
+        "point",
+        "cross",
+        "text",
         "几何图形",
         "画线",
         "画圆",
+        "画矩形",
+        "画框",
         "画箭头",
-        "画多边形"
+        "画多边形",
+        "质心准星",
+        "标注",
+        "质检报告",
+        "绘制图形",
+        "画点"
       ],
       "fields": [
         {
           "name": "image",
           "display_name": "目标底图",
-          "intrinsic_type": "FilePicker",
+          "intrinsic_type": "Path",
+          "required": true,
+          "group": "底图与类型",
           "default_type": "string",
           "default_value": "",
           "presets": [],
@@ -214,36 +310,47 @@
         {
           "name": "shape_type",
           "display_name": "形状类型",
-          "intrinsic_type": "Dropdown",
-          "default_type": "string",
+          "intrinsic_type": "Enum",
+          "required": true,
+          "group": "底图与类型",
+          "default_type": "Enum",
+          "enum_type": "ShapeType",
           "default_value": "line",
           "presets": [
             "line",
             "arrow",
+            "rect",
             "circle",
             "ellipse",
-            "polygon"
+            "polygon",
+            "point",
+            "text"
           ],
-          "description": "几何形状类型"
+          "description": "几何形状与标注类型"
         },
         {
           "name": "points",
-          "display_name": "坐标参数",
+          "display_name": "坐标参数或管道变量",
           "intrinsic_type": "String",
+          "required": true,
+          "group": "坐标与颜色",
           "default_type": "string",
           "default_value": "10, 10, 100, 100",
           "presets": [
             "10, 10, 200, 150",
+            "last_match_rects",
+            "last_match_points",
             "100, 100, 50",
             "100, 100, 60, 40",
             "50,50; 150,50; 100,120"
           ],
-          "description": "几何坐标定义"
+          "description": "几何坐标定义或上游算子变量引用 (如 last_match_rects)"
         },
         {
           "name": "color",
           "display_name": "线条颜色",
           "intrinsic_type": "Color",
+          "group": "坐标与颜色",
           "default_type": "string",
           "default_value": "red",
           "presets": [
@@ -251,14 +358,16 @@
             "blue",
             "green",
             "yellow",
-            "#3B82F6"
+            "#3B82F6",
+            "#00FF00"
           ],
           "description": "线条或轮廓颜色"
         },
         {
           "name": "thickness",
           "display_name": "线条粗细 (px)",
-          "intrinsic_type": "Number",
+          "intrinsic_type": "Integer",
+          "group": "坐标与颜色",
           "default_type": "number",
           "default_value": "2",
           "presets": [
@@ -273,6 +382,7 @@
           "name": "fill_color",
           "display_name": "填充颜色 (可选)",
           "intrinsic_type": "Color",
+          "group": "高级样式",
           "default_type": "string",
           "default_value": "transparent",
           "presets": [
@@ -283,16 +393,52 @@
           "description": "闭合图形内部填充色"
         },
         {
+          "name": "text_label",
+          "display_name": "标注文本 (可选)",
+          "intrinsic_type": "String",
+          "group": "高级样式",
+          "default_type": "string",
+          "default_value": "",
+          "presets": [],
+          "description": "标注文本内容或检测目标标签"
+        },
+        {
           "name": "output_path",
           "display_name": "输出路径 (可选)",
-          "intrinsic_type": "FilePicker",
+          "intrinsic_type": "Path",
+          "group": "保存导出",
           "default_type": "string",
           "default_value": "",
           "presets": [],
           "description": "输出图像保存路径"
         }
       ],
-      "output_type": "image"
+      "output_type": "image",
+      "aliases": [
+        "绘制几何图形",
+        "画线画圆",
+        "绘制多边形",
+        "繪製幾何圖形",
+        "畫線畫圓",
+        "draw shape",
+        "draw line",
+        "draw circle",
+        "draw polygon",
+        "draw arrow",
+        "図形描画",
+        "直線描画",
+        "円描画",
+        "多角形描画",
+        "도형 그리기",
+        "선 그리기",
+        "원 그리기",
+        "다각형 그리기",
+        "Formen zeichnen",
+        "Linie zeichnen",
+        "dessiner forme",
+        "tracer ligne",
+        "dessiner cercle"
+      ]
     },
     {
       "tag": "DrawText",
@@ -311,13 +457,21 @@
         "写字",
         "添加文本",
         "字体渲染",
-        "文字标注"
+        "文字标注",
+        "caption",
+        "subtitle",
+        "绘制文本",
+        "字幕",
+        "加文字",
+        "多行文本"
       ],
       "fields": [
         {
           "name": "image",
           "display_name": "目标底图",
-          "intrinsic_type": "FilePicker",
+          "intrinsic_type": "Path",
+          "required": true,
+          "group": "底图与文本",
           "default_type": "string",
           "default_value": "",
           "presets": [],
@@ -327,6 +481,8 @@
           "name": "text",
           "display_name": "文本内容",
           "intrinsic_type": "String",
+          "required": true,
+          "group": "底图与文本",
           "default_type": "string",
           "default_value": "Hello XY",
           "presets": [],
@@ -335,7 +491,9 @@
         {
           "name": "x",
           "display_name": "X 坐标 (px)",
-          "intrinsic_type": "Number",
+          "intrinsic_type": "Integer",
+          "required": true,
+          "group": "坐标与排版",
           "default_type": "number",
           "default_value": "10",
           "presets": [
@@ -348,7 +506,9 @@
         {
           "name": "y",
           "display_name": "Y 坐标 (px)",
-          "intrinsic_type": "Number",
+          "intrinsic_type": "Integer",
+          "required": true,
+          "group": "坐标与排版",
           "default_type": "number",
           "default_value": "10",
           "presets": [
@@ -361,7 +521,8 @@
         {
           "name": "font_size",
           "display_name": "字号大小 (px)",
-          "intrinsic_type": "Number",
+          "intrinsic_type": "Integer",
+          "group": "坐标与排版",
           "default_type": "number",
           "default_value": "16",
           "presets": [
@@ -378,6 +539,7 @@
           "name": "font_color",
           "display_name": "文字颜色",
           "intrinsic_type": "Color",
+          "group": "坐标与排版",
           "default_type": "string",
           "default_value": "black",
           "presets": [
@@ -389,9 +551,59 @@
           "description": "文字前景色"
         },
         {
+          "name": "max_width",
+          "display_name": "自动换行最大宽度 (px)",
+          "intrinsic_type": "Integer",
+          "group": "高级排版",
+          "is_advanced": true,
+          "default_type": "number",
+          "default_value": "0",
+          "presets": [
+            "0",
+            "300",
+            "500",
+            "800"
+          ],
+          "description": "自动换行最大像素宽度 (0为不换行)"
+        },
+        {
+          "name": "line_spacing",
+          "display_name": "行间距 (px)",
+          "intrinsic_type": "Integer",
+          "group": "高级排版",
+          "is_advanced": true,
+          "default_type": "number",
+          "default_value": "4",
+          "presets": [
+            "2",
+            "4",
+            "8",
+            "12"
+          ],
+          "description": "多行文本之间的行间距"
+        },
+        {
+          "name": "align",
+          "display_name": "对齐方式",
+          "intrinsic_type": "Enum",
+          "group": "高级排版",
+          "is_advanced": true,
+          "default_type": "Enum",
+          "enum_type": "TextAlign",
+          "default_value": "Left",
+          "presets": [
+            "Left",
+            "Center",
+            "Right"
+          ],
+          "description": "多行文本对齐方式"
+        },
+        {
           "name": "font_path",
           "display_name": "字体路径 (可选)",
-          "intrinsic_type": "FilePicker",
+          "intrinsic_type": "Path",
+          "group": "高级样式",
+          "is_advanced": true,
           "default_type": "string",
           "default_value": "",
           "presets": [],
@@ -401,6 +613,8 @@
           "name": "background_color",
           "display_name": "底色色块 (可选)",
           "intrinsic_type": "Color",
+          "group": "高级样式",
+          "is_advanced": true,
           "default_type": "string",
           "default_value": "transparent",
           "presets": [
@@ -414,6 +628,8 @@
           "name": "stroke_color",
           "display_name": "描边颜色 (可选)",
           "intrinsic_type": "Color",
+          "group": "高级样式",
+          "is_advanced": true,
           "default_type": "string",
           "default_value": "transparent",
           "presets": [
@@ -426,14 +642,37 @@
         {
           "name": "output_path",
           "display_name": "输出路径 (可选)",
-          "intrinsic_type": "FilePicker",
+          "intrinsic_type": "Path",
+          "group": "保存导出",
           "default_type": "string",
           "default_value": "",
           "presets": [],
           "description": "输出图像保存路径"
         }
       ],
-      "output_type": "image"
+      "output_type": "image",
+      "aliases": [
+        "绘制文本",
+        "图片加文字",
+        "绘制字幕",
+        "繪製文本",
+        "圖片加文字",
+        "draw text",
+        "add text to image",
+        "render text",
+        "draw subtitle",
+        "text overlay",
+        "テキスト描画",
+        "文字入れ",
+        "字幕描画",
+        "텍스트 그리기",
+        "이미지에 글자 넣기",
+        "자막 그리기",
+        "Text zeichnen",
+        "Text auf Bild fügen",
+        "dessiner texte",
+        "ajouter texte sur image"
+      ]
     },
     {
       "tag": "DrawImage",
@@ -453,13 +692,20 @@
         "贴图",
         "盖章",
         "印章",
-        "图像合并"
+        "图像合并",
+        "watermark",
+        "图片叠加",
+        "合成图像",
+        "正片叠底",
+        "混色"
       ],
       "fields": [
         {
           "name": "image",
           "display_name": "目标底图",
-          "intrinsic_type": "FilePicker",
+          "intrinsic_type": "Path",
+          "required": true,
+          "group": "底图与贴图",
           "default_type": "string",
           "default_value": "",
           "presets": [],
@@ -468,7 +714,9 @@
         {
           "name": "overlay",
           "display_name": "叠加贴图/印章",
-          "intrinsic_type": "FilePicker",
+          "intrinsic_type": "Path",
+          "required": true,
+          "group": "底图与贴图",
           "default_type": "string",
           "default_value": "",
           "presets": [],
@@ -477,7 +725,8 @@
         {
           "name": "x",
           "display_name": "X 偏移 (px)",
-          "intrinsic_type": "Number",
+          "intrinsic_type": "Integer",
+          "group": "对齐与偏移",
           "default_type": "number",
           "default_value": "0",
           "presets": [
@@ -490,7 +739,8 @@
         {
           "name": "y",
           "display_name": "Y 偏移 (px)",
-          "intrinsic_type": "Number",
+          "intrinsic_type": "Integer",
+          "group": "对齐与偏移",
           "default_type": "number",
           "default_value": "0",
           "presets": [
@@ -503,8 +753,10 @@
         {
           "name": "anchor",
           "display_name": "九宫格对齐基准",
-          "intrinsic_type": "Dropdown",
-          "default_type": "string",
+          "intrinsic_type": "Enum",
+          "group": "对齐与偏移",
+          "default_type": "Enum",
+          "enum_type": "NinePatchAnchor",
           "default_value": "TopLeft",
           "presets": [
             "TopLeft",
@@ -523,6 +775,7 @@
           "name": "opacity",
           "display_name": "透明度 (0.0~1.0)",
           "intrinsic_type": "Real",
+          "group": "混合模式",
           "default_type": "real",
           "default_value": "1.0",
           "presets": [
@@ -534,9 +787,28 @@
           "description": "叠加不透明度"
         },
         {
+          "name": "blend_mode",
+          "display_name": "图层混合模式",
+          "intrinsic_type": "Enum",
+          "group": "混合模式",
+          "default_type": "Enum",
+          "enum_type": "BlendMode",
+          "default_value": "Normal",
+          "presets": [
+            "Normal",
+            "Multiply",
+            "Screen",
+            "Overlay",
+            "Darken",
+            "Lighten"
+          ],
+          "description": "图层混合模式（Multiply 正片叠底为盖章标配）"
+        },
+        {
           "name": "scale",
           "display_name": "缩放比例 (或 宽,高)",
           "intrinsic_type": "String",
+          "group": "混合模式",
           "default_type": "string",
           "default_value": "1.0",
           "presets": [
@@ -551,14 +823,37 @@
         {
           "name": "output_path",
           "display_name": "输出路径 (可选)",
-          "intrinsic_type": "FilePicker",
+          "intrinsic_type": "Path",
+          "group": "保存导出",
           "default_type": "string",
           "default_value": "",
           "presets": [],
           "description": "输出图像保存路径"
         }
       ],
-      "output_type": "image"
+      "output_type": "image",
+      "aliases": [
+        "绘制图片",
+        "叠加子图",
+        "盖章贴图",
+        "繪製圖片",
+        "疊加子圖",
+        "draw image",
+        "overlay image",
+        "watermark image",
+        "stamp image",
+        "blend image",
+        "画像重ね描画",
+        "スタンプ合成",
+        "ウォーターマーク",
+        "이미지 겹치기",
+        "도장 찍기",
+        "워터마크 합성",
+        "Bild überlagern",
+        "Stempel aufbringen",
+        "superposer image",
+        "tamponner image"
+      ]
     },
     {
       "tag": "DrawWatermark",
@@ -576,13 +871,20 @@
         "防泄密",
         "全图水印",
         "倾斜水印",
-        "安全防伪"
+        "安全防伪",
+        "tile",
+        "平铺水印",
+        "防泄密水印",
+        "防伪水印",
+        "倾斜文字"
       ],
       "fields": [
         {
           "name": "image",
           "display_name": "目标底图",
-          "intrinsic_type": "FilePicker",
+          "intrinsic_type": "Path",
+          "required": true,
+          "group": "底图与文字",
           "default_type": "string",
           "default_value": "",
           "presets": [],
@@ -592,6 +894,8 @@
           "name": "text",
           "display_name": "水印文本内容",
           "intrinsic_type": "String",
+          "required": true,
+          "group": "底图与文字",
           "default_type": "string",
           "default_value": "内部机密 · 请勿外传",
           "presets": [
@@ -604,7 +908,8 @@
         {
           "name": "font_size",
           "display_name": "水印字号 (px)",
-          "intrinsic_type": "Number",
+          "intrinsic_type": "Integer",
+          "group": "平铺排版",
           "default_type": "number",
           "default_value": "20",
           "presets": [
@@ -619,6 +924,7 @@
           "name": "color",
           "display_name": "水印颜色 (含透明度)",
           "intrinsic_type": "Color",
+          "group": "平铺排版",
           "default_type": "string",
           "default_value": "rgba(128, 128, 128, 0.25)",
           "presets": [
@@ -632,7 +938,8 @@
         {
           "name": "angle",
           "display_name": "倾斜角度 (°)",
-          "intrinsic_type": "Number",
+          "intrinsic_type": "Real",
+          "group": "平铺排版",
           "default_type": "number",
           "default_value": "-30",
           "presets": [
@@ -646,7 +953,8 @@
         {
           "name": "spacing_x",
           "display_name": "水平平铺间距 (px)",
-          "intrinsic_type": "Number",
+          "intrinsic_type": "Integer",
+          "group": "平铺排版",
           "default_type": "number",
           "default_value": "240",
           "presets": [
@@ -659,7 +967,8 @@
         {
           "name": "spacing_y",
           "display_name": "垂直平铺间距 (px)",
-          "intrinsic_type": "Number",
+          "intrinsic_type": "Integer",
+          "group": "平铺排版",
           "default_type": "number",
           "default_value": "160",
           "presets": [
@@ -672,7 +981,9 @@
         {
           "name": "font_path",
           "display_name": "字体路径 (可选)",
-          "intrinsic_type": "FilePicker",
+          "intrinsic_type": "Path",
+          "group": "高级设置",
+          "is_advanced": true,
           "default_type": "string",
           "default_value": "",
           "presets": [],
@@ -681,14 +992,37 @@
         {
           "name": "output_path",
           "display_name": "输出路径 (可选)",
-          "intrinsic_type": "FilePicker",
+          "intrinsic_type": "Path",
+          "group": "保存导出",
           "default_type": "string",
           "default_value": "",
           "presets": [],
           "description": "输出图像保存路径"
         }
       ],
-      "output_type": "image"
+      "output_type": "image",
+      "aliases": [
+        "绘制平铺水印",
+        "添加防伪水印",
+        "全图倾斜水印",
+        "繪製平鋪水印",
+        "添加防偽水印",
+        "draw watermark",
+        "tile watermark",
+        "tiled watermark",
+        "security watermark",
+        "watermark overlay",
+        "透かし平積み描画",
+        "ウォーターマーク",
+        "防犯透かし",
+        "타일 워터마크",
+        "전체 워터마크",
+        "보안 워터마크",
+        "Wasserzeichen kacheln",
+        "Sicherheits-Wasserzeichen",
+        "filigrane répété",
+        "filigrane de sécurité"
+      ]
     },
     {
       "tag": "FillColor",
@@ -709,13 +1043,21 @@
         "马赛克",
         "打码",
         "模糊",
-        "隐私脱敏"
+        "隐私脱敏",
+        "mask",
+        "图像遮罩",
+        "色彩填充",
+        "高斯模糊",
+        "敏感信息脱敏",
+        "红冲遮挡"
       ],
       "fields": [
         {
           "name": "image",
           "display_name": "目标底图",
-          "intrinsic_type": "FilePicker",
+          "intrinsic_type": "Path",
+          "required": true,
+          "group": "底图与区域",
           "default_type": "string",
           "default_value": "",
           "presets": [],
@@ -725,6 +1067,8 @@
           "name": "rect",
           "display_name": "填充区域 (x, y, w, h)",
           "intrinsic_type": "String",
+          "required": true,
+          "group": "底图与区域",
           "default_type": "string",
           "default_value": "0, 0, 100, 100",
           "presets": [
@@ -736,8 +1080,11 @@
         {
           "name": "mode",
           "display_name": "填充模式",
-          "intrinsic_type": "Dropdown",
-          "default_type": "string",
+          "intrinsic_type": "Enum",
+          "required": true,
+          "group": "脱敏模式",
+          "default_type": "Enum",
+          "enum_type": "MaskMode",
           "default_value": "solid",
           "presets": [
             "solid",
@@ -750,6 +1097,13 @@
           "name": "color",
           "display_name": "遮罩颜色 (纯色模式)",
           "intrinsic_type": "Color",
+          "group": "脱敏参数",
+          "visible_if": {
+            "field": "mode",
+            "one_of": [
+              "solid"
+            ]
+          },
           "default_type": "string",
           "default_value": "black",
           "presets": [
@@ -763,7 +1117,15 @@
         {
           "name": "block_size",
           "display_name": "打码/模糊尺寸 (px)",
-          "intrinsic_type": "Number",
+          "intrinsic_type": "Integer",
+          "group": "脱敏参数",
+          "visible_if": {
+            "field": "mode",
+            "one_of": [
+              "mosaic",
+              "blur"
+            ]
+          },
           "default_type": "number",
           "default_value": "10",
           "presets": [
@@ -777,14 +1139,35 @@
         {
           "name": "output_path",
           "display_name": "输出路径 (可选)",
-          "intrinsic_type": "FilePicker",
+          "intrinsic_type": "Path",
+          "group": "保存导出",
           "default_type": "string",
           "default_value": "",
           "presets": [],
           "description": "输出图像保存路径"
         }
       ],
-      "output_type": "image"
+      "output_type": "image",
+      "aliases": [
+        "填充色彩遮罩",
+        "敏感信息打码",
+        "图像局部脱敏",
+        "敏感資訊打碼",
+        "fill color mask",
+        "image anonymization",
+        "mosaic fill",
+        "mask sensitive data",
+        "色塗りマスク",
+        "モザイク遮蔽",
+        "機密情報隠蔽",
+        "색상 채우기 마스크",
+        "모자이크 마스킹",
+        "개인정보 붉은 마스킹",
+        "Farbe füllen Maske",
+        "Sensible Daten abdecken",
+        "remplir couleur masque",
+        "masquer données sensibles"
+      ]
     },
     {
       "tag": "BarcodeCreate",
@@ -810,8 +1193,11 @@
         {
           "name": "barcode_type",
           "display_name": "码制类型",
-          "intrinsic_type": "Dropdown",
-          "default_type": "string",
+          "intrinsic_type": "Enum",
+          "required": true,
+          "group": "条码设置",
+          "default_type": "Enum",
+          "enum_type": "BarcodeType",
           "default_value": "QRCode",
           "presets": [
             "QRCode",
@@ -825,6 +1211,8 @@
           "name": "content",
           "display_name": "编码内容",
           "intrinsic_type": "String",
+          "required": true,
+          "group": "条码设置",
           "default_type": "string",
           "default_value": "https://example.com",
           "presets": [
@@ -837,7 +1225,8 @@
         {
           "name": "width",
           "display_name": "图像宽度 (px)",
-          "intrinsic_type": "Number",
+          "intrinsic_type": "Integer",
+          "group": "尺寸与外观",
           "default_type": "number",
           "default_value": "200",
           "presets": [
@@ -850,7 +1239,8 @@
         {
           "name": "height",
           "display_name": "图像高度 (px)",
-          "intrinsic_type": "Number",
+          "intrinsic_type": "Integer",
+          "group": "尺寸与外观",
           "default_type": "number",
           "default_value": "200",
           "presets": [
@@ -864,6 +1254,7 @@
           "name": "fg_color",
           "display_name": "条码前景色",
           "intrinsic_type": "Color",
+          "group": "尺寸与外观",
           "default_type": "string",
           "default_value": "black",
           "presets": [
@@ -877,6 +1268,7 @@
           "name": "bg_color",
           "display_name": "背景颜色",
           "intrinsic_type": "Color",
+          "group": "尺寸与外观",
           "default_type": "string",
           "default_value": "white",
           "presets": [
@@ -889,7 +1281,9 @@
         {
           "name": "include_text",
           "display_name": "附带明文标签 (一维码)",
-          "intrinsic_type": "Number",
+          "intrinsic_type": "Boolean",
+          "group": "高级标记",
+          "is_advanced": true,
           "default_type": "number",
           "default_value": "1",
           "presets": [
@@ -901,14 +1295,232 @@
         {
           "name": "output_path",
           "display_name": "输出路径 (可选)",
-          "intrinsic_type": "FilePicker",
+          "intrinsic_type": "Path",
+          "group": "保存导出",
           "default_type": "string",
           "default_value": "",
           "presets": [],
           "description": "输出图像保存路径"
         }
       ],
-      "output_type": "image"
+      "output_type": "image",
+      "aliases": [
+        "生成条形码",
+        "生成二维码",
+        "创建条码",
+        "生成條形碼",
+        "生成二維碼",
+        "create barcode",
+        "generate qrcode",
+        "barcode generator",
+        "qr code creator",
+        "バーコード生成",
+        "QRコード作成",
+        "バーコード作成",
+        "바코드 생성",
+        "QR코드 생성",
+        "바코드 만들기",
+        "Barcode erstellen",
+        "QR-Code generieren",
+        "générer code-barres",
+        "créer code QR"
+      ]
+    },
+    {
+      "tag": "DrawArcText",
+      "display_name": "绘制拱形/环形文字 (DrawArcText)",
+      "icon": "⭕",
+      "platforms": "All",
+      "description": "在图片的弧线上排列渲染文字，专用于电子公章、印章与圆环标注排版",
+      "keywords": [
+        "drawing",
+        "text",
+        "arc_text",
+        "circle_text",
+        "seal",
+        "stamp",
+        "拱形文字",
+        "环形文字",
+        "弧形文字",
+        "电子印章",
+        "公章文字",
+        "arc",
+        "draw_arc_text",
+        "印章排版",
+        "文字环绕"
+      ],
+      "fields": [
+        {
+          "name": "image",
+          "display_name": "目标底图",
+          "intrinsic_type": "Path",
+          "required": true,
+          "group": "底图与文本",
+          "default_type": "string",
+          "default_value": "",
+          "presets": [],
+          "description": "底图变量或文件路径"
+        },
+        {
+          "name": "text",
+          "display_name": "文本内容",
+          "intrinsic_type": "String",
+          "required": true,
+          "group": "底图与文本",
+          "default_type": "string",
+          "default_value": "某某科技有限公司",
+          "presets": [
+            "某某科技有限公司",
+            "合同专用章"
+          ],
+          "description": "沿着弧线排列的文本内容"
+        },
+        {
+          "name": "center_x",
+          "display_name": "圆心 X 坐标 (px)",
+          "intrinsic_type": "Integer",
+          "required": true,
+          "group": "圆弧设置",
+          "default_type": "number",
+          "default_value": "200",
+          "presets": [
+            "150",
+            "200",
+            "300"
+          ],
+          "description": "弧线对应的圆心 X 坐标"
+        },
+        {
+          "name": "center_y",
+          "display_name": "圆心 Y 坐标 (px)",
+          "intrinsic_type": "Integer",
+          "required": true,
+          "group": "圆弧设置",
+          "default_type": "number",
+          "default_value": "200",
+          "presets": [
+            "150",
+            "200",
+            "300"
+          ],
+          "description": "弧线对应的圆心 Y 坐标"
+        },
+        {
+          "name": "radius",
+          "display_name": "弧线半径 (px)",
+          "intrinsic_type": "Integer",
+          "required": true,
+          "group": "圆弧设置",
+          "default_type": "number",
+          "default_value": "100",
+          "presets": [
+            "80",
+            "100",
+            "120"
+          ],
+          "description": "圆弧半径"
+        },
+        {
+          "name": "start_angle",
+          "display_name": "起始角度 (°)",
+          "intrinsic_type": "Real",
+          "group": "角度控制",
+          "default_type": "real",
+          "default_value": "-180.0",
+          "presets": [
+            "-180.0",
+            "-135.0",
+            "-90.0"
+          ],
+          "description": "弧线起始角度（-180°为上方顶点）"
+        },
+        {
+          "name": "sweep_angle",
+          "display_name": "扫过角度 (°)",
+          "intrinsic_type": "Real",
+          "group": "角度控制",
+          "default_type": "real",
+          "default_value": "180.0",
+          "presets": [
+            "180.0",
+            "270.0",
+            "360.0"
+          ],
+          "description": "文字覆盖的弧度范围"
+        },
+        {
+          "name": "font_size",
+          "display_name": "字号大小 (px)",
+          "intrinsic_type": "Integer",
+          "group": "字体与颜色",
+          "default_type": "number",
+          "default_value": "20",
+          "presets": [
+            "16",
+            "20",
+            "24",
+            "28"
+          ],
+          "description": "文字字号大小"
+        },
+        {
+          "name": "font_color",
+          "display_name": "文字颜色",
+          "intrinsic_type": "Color",
+          "group": "字体与颜色",
+          "default_type": "string",
+          "default_value": "red",
+          "presets": [
+            "red",
+            "#DC2626",
+            "black"
+          ],
+          "description": "文字前景色"
+        },
+        {
+          "name": "font_path",
+          "display_name": "字体路径 (可选)",
+          "intrinsic_type": "Path",
+          "group": "高级属性",
+          "is_advanced": true,
+          "default_type": "string",
+          "default_value": "",
+          "presets": [],
+          "description": "自定义字体路径"
+        },
+        {
+          "name": "output_path",
+          "display_name": "输出路径 (可选)",
+          "intrinsic_type": "Path",
+          "group": "保存导出",
+          "default_type": "string",
+          "default_value": "",
+          "presets": [],
+          "description": "输出图像保存路径"
+        }
+      ],
+      "output_type": "image",
+      "aliases": [
+        "绘制弧形文字",
+        "公章文字排版",
+        "绘制印章文字",
+        "繪製弧形文字",
+        "印章排版",
+        "draw arc text",
+        "circular text",
+        "seal text layout",
+        "curved text",
+        "円弧テキスト描画",
+        "印鑑文字配置",
+        "サークルテキスト",
+        "호형 텍스트 그리기",
+        "원형 텍스트",
+        "도장 텍스트 배치",
+        "Bogen-Text zeichnen",
+        "Kreistext aufbringen",
+        "dessiner texte en arc",
+        "texte circulaire"
+      ]
     }
   ]
 }

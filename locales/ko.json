@@ -12,12 +12,16 @@
       "description": "선 두께, 색상, 채우기 색상 및 텍스트 레이블을 설정하여 직사각형을 그립니다"
     },
     "DrawShape": {
-      "display_name": "기하학적 도형 그리기",
-      "description": "원, 직선, 화살표, 다각형 등의 기하학적 도형을 그립니다"
+      "display_name": "도형 및 주석 그리기",
+      "description": "이미지 위에 도형(선, 화살표, 직사각형, 원, 타원, 다각형), 십자선 및 텍스트 주석을 그립니다"
     },
     "DrawText": {
       "display_name": "이미지에 텍스트 그리기",
       "description": "글꼴, 크기, 색상 및 그림자 효과를 지정하여 텍스트를 작성합니다"
+    },
+    "DrawArcText": {
+      "display_name": "호형 및 원형 텍스트 그리기",
+      "description": "원호 궤적을 따라 텍스트를 정렬하여 인장 및 스탬프 문자를 생성합니다"
     },
     "DrawImage": {
       "display_name": "이미지 및 스탬프 합성",
